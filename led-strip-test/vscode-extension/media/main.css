@@ -1,0 +1,82 @@
+.container {
+  font-family: var(--vscode-font-family);
+  color: var(--vscode-foreground);
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.header h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.subtle {
+  margin: 0;
+  color: var(--vscode-descriptionForeground);
+  font-size: 12px;
+}
+
+.status {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.status button {
+  background: var(--vscode-button-background);
+  color: var(--vscode-button-foreground);
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.status button:hover {
+  background: var(--vscode-button-hoverBackground);
+}
+
+.card {
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 10px;
+  padding: 16px;
+  background: var(--vscode-editor-background);
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.row label {
+  flex: 1;
+}
+
+.range {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+select,
+input[type="color"] {
+  background: var(--vscode-input-background);
+  color: var(--vscode-input-foreground);
+  border: 1px solid var(--vscode-input-border);
+  padding: 4px 6px;
+  border-radius: 6px;
+}

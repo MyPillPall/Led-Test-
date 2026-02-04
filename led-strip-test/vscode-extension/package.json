@@ -1,0 +1,62 @@
+{
+  "name": "led-strip-control",
+  "displayName": "LED Strip Control",
+  "description": "VS Code webview panel for LED strip control over serial.",
+  "publisher": "local",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:ledStripControl.openPanel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ledStripControl.openPanel",
+        "title": "LED Strip: Open Control Panel"
+      }
+    ],
+    "configuration": {
+      "title": "LED Strip Control",
+      "properties": {
+        "ledStripControl.port": {
+          "type": "string",
+          "default": "",
+          "description": "Serial port path, e.g. COM6 on Windows or /dev/ttyUSB0 on Linux."
+        },
+        "ledStripControl.baudRate": {
+          "type": "number",
+          "default": 115200,
+          "description": "Serial baud rate."
+        },
+        "ledStripControl.newline": {
+          "type": "string",
+          "default": "\n",
+          "description": "Line ending appended to each JSON message."
+        },
+        "ledStripControl.autoConnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-connect to the serial port when sending messages."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "dependencies": {
+    "serialport": "^12.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
